@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হক্কানী ট্রাভেল্স এন্ড ডিজিটাল সেন্টার | POS & Management</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Bengali & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js for Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tesseract.js for Client-Side Passport/NID OCR Auto-Fill -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Bengali"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            800: '#163a75',
+                            900: '#0f2b5b',
+                            950: '#091b3a',
+                        },
+                        tealbrand: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        goldbrand: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* Animated Tourism Hero Slider (Ken Burns Effect) */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide.active {
+            opacity: 1;
+            animation: slowZoom 9s ease-out forwards;
+        }
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        .glass-card {
+            background: rgba(9, 27, 58, 0.48);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Print Styles for Invoice & Financial Reports */
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-royal-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-[9999] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==========================================
+         AUTHENTICATION SCREEN (LOGIN / SIGN-UP)
+         ========================================== -->
+    <div id="authScreen" class="min-h-screen flex flex-col lg:flex-row bg-slate-100">
+        <!-- Left Side: Animated Tourism Hero Slider -->
+        <div class="lg:w-7/12 relative min-h-[300px] lg:min-h-screen slider-container bg-royal-950 flex items-end p-6 sm:p-10 text-white">
+            <div class="slide active" style="background-image: linear-gradient(to top, rgba(9,27,58,0.92), rgba(9,27,58,0.25)), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #0f2b5b, #0d9488);"></div>
+            <div class="slide" style="background-image: linear-gradient(to top, rgba(9,27,58,0.92), rgba(9,27,58,0.25)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #163a75, #0f766e);"></div>
+            <div class="slide" style="background-image: linear-gradient(to top, rgba(9,27,58,0.92), rgba(9,27,58,0.25)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #0f2b5b, #d97706);"></div>
+            <div class="slide" style="background-image: linear-gradient(to top, rgba(9,27,58,0.92), rgba(9,27,58,0.25)), url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #091b3a, #14b8a6);"></div>
+
+            <button type="button" onclick="moveAuthSlide(-1)" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-sm transition-all"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+            <button type="button" onclick="moveAuthSlide(1)" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-sm transition-all"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+
+            <div class="relative z-10 w-full max-w-2xl glass-card rounded-2xl p-5 sm:p-6 shadow-2xl">
+                <div class="inline-flex items-center gap-2 bg-goldbrand-500/20 border border-goldbrand-400/40 text-goldbrand-400 px-3 py-1 rounded-full text-xs sm:text-sm font-medium mb-3 backdrop-blur-sm">
+                    <i class="fa-solid fa-plane-departure"></i> আপনার বিশ্বস্ত ট্রাভেল ও ডিজিটাল পার্টনার
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-2">
+                    হক্কানী ট্রাভেল্স এন্ড ডিজিটাল সেন্টার
+                </h1>
+                <p class="text-slate-200 text-xs sm:text-sm mb-3 leading-relaxed" id="authSlideCaption">
+                    পবিত্র হজ ও ওমরাহ প্যাকেজ, দেশি-বিদেশি এয়ার টিকিট বুকিং, ভিসা প্রসেসিং এবং সকল প্রকার অনলাইন ও কম্পিউটার সার্ভিস।
+                </p>
+                <div class="text-[11px] sm:text-xs text-teal-200 space-y-1 mb-4 border-t border-white/15 pt-2.5">
+                    <div><i class="fa-solid fa-location-dot text-goldbrand-400 mr-1.5"></i>কালির বাজার, মাদারীপুর সদর, মাদারীপুর</div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1">
+                        <span><i class="fa-solid fa-phone text-goldbrand-400 mr-1.5"></i>01711651029, 01710929577</span>
+                        <span><i class="fa-solid fa-envelope text-goldbrand-400 mr-1.5"></i>abfahmy9@gmail.com</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-ticket text-goldbrand-400 mr-1.5"></i>এয়ার টিকিট</span>
+                    <span class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-passport text-teal-300 mr-1.5"></i>ভিসা ও পাসপোর্ট</span>
+                    <span class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-kaaba text-goldbrand-400 mr-1.5"></i>হজ ও ওমরাহ</span>
+                    <span class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-print text-teal-300 mr-1.5"></i>ডিজিটাল ও প্রিন্টিং</span>
+                </div>
+                <div class="flex gap-2 mt-5" id="authSlideDots"></div>
+            </div>
+        </div>
+
+        <!-- Right Side: Clean Login & Sign-Up Card (NO Admin Hints) -->
+        <div class="lg:w-5/12 flex items-center justify-center p-6 sm:p-10 bg-white">
+            <div class="w-full max-w-md">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-royal-900 to-tealbrand-600 flex items-center justify-center text-white text-xl shadow-lg">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-royal-900">পস ও বিজনেস পোর্টাল</h2>
+                        <p class="text-xs text-slate-500">সুরক্ষিত এডমিন ও ইমপ্লয়ী লগইন সিস্টেম</p>
+                    </div>
+                </div>
+
+                <!-- Tab Switcher -->
+                <div class="flex bg-slate-100 p-1 rounded-xl mb-6">
+                    <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-royal-900 shadow-sm transition-all">
+                        লগইন করুন
+                    </button>
+                    <button type="button" id="tabSignupBtn" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-royal-900 transition-all">
+                        নতুন ইমপ্লয়ী সাইন আপ
+                    </button>
+                </div>
+
+                <!-- Login Form (Clean, Empty, No Credential Hints) -->
+                <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5">ইউজারনেম</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="loginUsername" required autocomplete="off" placeholder="ইউজারনেম দিন" class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand-500 focus:border-transparent bg-slate-50">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5">পাসওয়ার্ড</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="password" id="loginPassword" required autocomplete="off" placeholder="পাসওয়ার্ড দিন" class="w-full pl-10 pr-10 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand-500 focus:border-transparent bg-slate-50">
+                            <button type="button" onclick="togglePwd('loginPassword')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-royal-900 to-tealbrand-600 hover:from-royal-800 hover:to-tealbrand-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i> প্রবেশ করুন
+                    </button>
+                </form>
+
+                <!-- Employee Sign-Up Form -->
+                <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-3.5 hidden">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">সম্পূর্ণ নাম</label>
+                        <input type="text" id="signupName" required placeholder="আপনার নাম লিখুন" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand-500 bg-slate-50">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর</label>
+                        <input type="tel" id="signupPhone" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand-500 bg-slate-50">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">ইউজারনেম</label>
+                            <input type="text" id="signupUsername" required placeholder="যেমন: rahim01" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand-500 bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">পাসওয়ার্ড</label>
+                            <input type="password" id="signupPassword" required minlength="4" placeholder="ন্যূনতম ৪ অক্ষর" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand-500 bg-slate-50">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> ইমপ্লয়ী একাউন্ট দিয়ে নতুন কাস্টমার/অর্ডার এন্ট্রি ও বকেয়া এলার্ট পাঠানো যাবে। তবে কোনো তথ্য এডিট বা ডিলিট শুধুমাত্র এডমিন করতে পারবেন।
+                    </p>
+                    <button type="submit" class="w-full py-3 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold rounded-xl shadow-md transition-all">
+                        <i class="fa-solid fa-user-plus mr-1.5"></i> ইমপ্লয়ী একাউন্ট তৈরি করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN APPLICATION SHELL
+         ========================================== -->
+    <div id="mainApp" class="hidden min-h-screen flex bg-slate-100">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-royal-900 text-white flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldbrand-400 to-goldbrand-600 flex items-center justify-center text-royal-950 font-bold text-lg shadow">
+                        <i class="fa-solid fa-plane-up"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="font-bold text-sm text-white">হক্কানী ট্রাভেল্স</h1>
+                        <p class="text-[11px] text-teal-300">এন্ড ডিজিটাল সেন্টার</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleSidebar(false)" class="lg:hidden text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <button type="button" onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-tealbrand-600 text-white shadow">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i> ড্যাশবোর্ড
+                </button>
+                <button type="button" onclick="navigate('pos')" data-nav="pos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-cash-register w-5 text-center"></i> পস ও নতুন বিলিং
+                </button>
+                <button type="button" onclick="navigate('customers')" data-nav="customers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-users w-5 text-center"></i> কাস্টমার ও বকেয়া
+                </button>
+                <button type="button" onclick="navigate('orders')" data-nav="orders" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-list-check w-5 text-center"></i> কাজের অবস্থা
+                </button>
+                <button type="button" onclick="navigate('finance')" data-nav="finance" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-scale-balanced w-5 text-center"></i> আয় ও ব্যয়ের হিসাব
+                </button>
+                <button type="button" onclick="navigate('inventory')" data-nav="inventory" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-boxes-stacked w-5 text-center"></i> ইনভেন্টরি ও স্টক
+                </button>
+                <button type="button" onclick="navigate('services')" data-nav="services" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+                    <i class="fa-solid fa-layer-group w-5 text-center"></i> সার্ভিস ম্যানেজমেন্ট
+                </button>
+                <div class="pt-3 mt-3 border-t border-white/10">
+                    <button type="button" onclick="navigate('settings')" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-cloud-arrow-up w-5 text-center"></i> গুগল সিটস ও সেটিংস
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Logged-in User Footer -->
+            <div class="p-3 border-t border-white/10 bg-royal-950/60">
+                <div class="flex items-center gap-3 mb-2.5 px-1">
+                    <div class="w-9 h-9 rounded-full bg-tealbrand-600 flex items-center justify-center font-bold text-sm" id="sidebarUserInitial">U</div>
+                    <div class="overflow-hidden flex-1">
+                        <div class="text-sm font-semibold truncate" id="sidebarUserName">ব্যবহারকারী</div>
+                        <div class="text-[11px] flex items-center gap-1" id="sidebarUserRoleBadge"></div>
+                    </div>
+                </div>
+                <button type="button" onclick="logout()" class="w-full py-2 text-xs font-medium bg-red-500/20 hover:bg-red-500/30 text-red-200 rounded-lg transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i> লগআউট
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div>
+                        <h2 id="pageTitle" class="text-lg sm:text-xl font-bold text-royal-900">ড্যাশবোর্ড</h2>
+                        <p class="text-[11px] text-slate-500 hidden sm:block" id="liveDateDisplay"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button type="button" onclick="syncWithGoogleSheets()" id="headerSyncBtn" title="গুগল সিটসের সাথে সিঙ্ক করুন" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-tealbrand-700 border border-slate-200 transition-all">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span id="syncStatusText">লোকাল মোড</span>
+                    </button>
+                    <button type="button" onclick="navigate('pos')" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all">
+                        <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">নতুন বিল / পস</span><span class="sm:hidden">বিল</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="view-dashboard" class="page-view space-y-6 fade-in">
+                    <div class="slider-container h-44 sm:h-52 rounded-2xl shadow-md bg-royal-950 flex items-end p-5 sm:p-7 text-white relative">
+                        <div class="dash-slide slide active" style="background-image: linear-gradient(to right, rgba(9,27,58,0.92), rgba(9,27,58,0.3)), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #0f2b5b, #0d9488);"></div>
+                        <div class="dash-slide slide" style="background-image: linear-gradient(to right, rgba(9,27,58,0.92), rgba(9,27,58,0.3)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #163a75, #0f766e);"></div>
+                        <div class="dash-slide slide" style="background-image: linear-gradient(to right, rgba(9,27,58,0.92), rgba(9,27,58,0.3)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #0f2b5b, #d97706);"></div>
+                        <div class="dash-slide slide" style="background-image: linear-gradient(to right, rgba(9,27,58,0.92), rgba(9,27,58,0.3)), url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80'), linear-gradient(135deg, #091b3a, #14b8a6);"></div>
+                        <button type="button" onclick="moveDashSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-sm transition-all"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                        <button type="button" onclick="moveDashSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-sm transition-all"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        <div class="relative z-10 max-w-xl glass-card rounded-xl p-4">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-goldbrand-500/25 border border-goldbrand-400/50 text-goldbrand-300 text-xs font-medium mb-1.5">
+                                <i class="fa-solid fa-star mr-1"></i> হক্কানী ট্রাভেল্স এন্ড ডিজিটাল সেন্টার
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-bold leading-snug" id="dashSlideTitle">এয়ার টিকিট, ভিসা, হজ-ওমরাহ ও সকল ডিজিটাল সেবার পূর্ণাঙ্গ হিসাব</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-200 mt-1"><i class="fa-solid fa-location-dot text-goldbrand-400 mr-1"></i>কালির বাজার, মাদারীপুর সদর, মাদারীপুর | <i class="fa-solid fa-phone text-goldbrand-400 mx-1"></i>01711651029</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-slate-500">মোট আয় (আদায়)</span>
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm"><i class="fa-solid fa-sack-dollar"></i></span>
+                            </div>
+                            <div class="text-xl font-bold text-slate-900" id="kpiTotalIncome">৳0</div>
+                            <div class="text-[11px] text-emerald-600 mt-1">সকল ইনভয়েস থেকে</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-slate-500">মোট ব্যয়</span>
+                                <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-sm"><i class="fa-solid fa-money-bill-trend-up"></i></span>
+                            </div>
+                            <div class="text-xl font-bold text-slate-900" id="kpiTotalExpense">৳0</div>
+                            <div class="text-[11px] text-rose-600 mt-1">অফিস ও সার্ভিস খরচ</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-slate-500">নিট লাভ (ক্যাশ)</span>
+                                <span class="w-8 h-8 rounded-lg bg-blue-100 text-royal-900 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-line"></i></span>
+                            </div>
+                            <div class="text-xl font-bold text-royal-900" id="kpiNetProfit">৳0</div>
+                            <div class="text-[11px] text-slate-500 mt-1">আয় - ব্যয়</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm hover:shadow-md transition-all bg-amber-50/40">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-amber-800">মোট বকেয়া</span>
+                                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-sm"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+                            </div>
+                            <div class="text-xl font-bold text-amber-700" id="kpiTotalDue">৳0</div>
+                            <div class="text-[11px] text-amber-700 mt-1">কাস্টমারদের কাছে পাওনা</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-slate-500">মোট কাস্টমার</span>
+                                <span class="w-8 h-8 rounded-lg bg-teal-100 text-tealbrand-600 flex items-center justify-center text-sm"><i class="fa-solid fa-users"></i></span>
+                            </div>
+                            <div class="text-xl font-bold text-slate-900" id="kpiTotalCustomers">0</div>
+                            <div class="text-[11px] text-tealbrand-600 mt-1">নিবন্ধিত আইডি</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-slate-500">চলমান কাজ</span>
+                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm"><i class="fa-solid fa-hourglass-half"></i></span>
+                            </div>
+                            <div class="text-xl font-bold text-slate-900" id="kpiPendingWorks">0</div>
+                            <div class="text-[11px] text-indigo-600 mt-1">পেন্ডিং ও প্রসেসিং</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-royal-900 flex items-center gap-2 mb-4"><i class="fa-solid fa-chart-column text-tealbrand-600"></i> সেবাভিত্তিক আয় বিশ্লেষণ</h3>
+                            <div class="h-64 relative">
+                                <canvas id="serviceChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-bold text-royal-900 flex items-center gap-2"><i class="fa-solid fa-bell text-amber-500"></i> বকেয়া এলার্ট লিস্ট</h3>
+                                <button type="button" onclick="navigate('customers')" class="text-xs text-tealbrand-600 hover:underline font-medium">সব দেখুন</button>
+                            </div>
+                            <div id="dashDueList" class="space-y-2.5 flex-1 overflow-y-auto max-h-60 pr-1"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-royal-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-layer-group text-goldbrand-500"></i> আমাদের সেবাসমূহ (দ্রুত বিল করতে ক্লিক করুন)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="serviceCardsGrid"></div>
+                    </div>
+                </section>
+
+                <!-- 2. POS & MULTI-SERVICE BILLING VIEW -->
+                <section id="view-pos" class="page-view hidden space-y-6 fade-in">
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                        <div class="xl:col-span-2 space-y-5">
+                            <!-- Customer Info & OCR -->
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                    <h3 class="font-bold text-royal-900 flex items-center gap-2"><i class="fa-solid fa-user-tag text-tealbrand-600"></i> কাস্টমার তথ্য (ইউনিক আইডি)</h3>
+                                    <button type="button" onclick="resetPosCustomer()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-medium text-slate-700">
+                                        <i class="fa-solid fa-user-plus mr-1"></i> নতুন কাস্টমার
+                                    </button>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">পুরনো কাস্টমার সিলেক্ট করুন (একই আইডিতে একাধিক সার্ভিস যোগ করতে)</label>
+                                    <select id="posExistingCustomer" onchange="selectExistingCustomer(this.value)" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                        <option value="">-- নতুন কাস্টমার তৈরি করুন --</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">কাস্টমার আইডি</label>
+                                        <input type="text" id="posCustId" readonly class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-100 font-bold text-royal-900">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">কাস্টমারের নাম *</label>
+                                        <input type="text" id="posCustName" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">মোবাইল নম্বর *</label>
+                                        <input type="tel" id="posCustPhone" required placeholder="017XXXXXXXX" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">ঠিকানা (ঐচ্ছিক)</label>
+                                        <input type="text" id="posCustAddress" placeholder="গ্রাম / শহর" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                    </div>
+                                </div>
+
+                                <!-- Passport / NID OCR Auto-Fill Box -->
+                                <div class="mt-4 p-3.5 rounded-xl bg-teal-50/70 border border-dashed border-tealbrand-500">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div>
+                                            <div class="text-xs font-bold text-royal-900 flex items-center gap-1.5">
+                                                <i class="fa-solid fa-id-card text-tealbrand-600"></i> পাসপোর্ট বা NID ছবি আপলোড (অটো-ফিল)
+                                            </div>
+                                            <p class="text-[11px] text-slate-600">ছবি আপলোড করলে নাম ও পাসপোর্ট/NID নম্বর অটো-ফিল করার চেষ্টা করা হবে।</p>
+                                        </div>
+                                        <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-semibold rounded-xl shadow transition-all shrink-0">
+                                            <i class="fa-solid fa-camera"></i> ছবি আপলোড করুন
+                                            <input type="file" id="ocrImageInput" accept="image/*" onchange="handleOcrUpload(event)" class="hidden">
+                                        </label>
+                                    </div>
+                                    <div id="ocrProgressWrap" class="hidden mt-3 space-y-1.5">
+                                        <div class="flex justify-between text-[11px] font-medium text-tealbrand-700">
+                                            <span id="ocrStatusText">ছবি বিশ্লেষণ করা হচ্ছে...</span>
+                                            <span id="ocrPercentText">0%</span>
+                                        </div>
+                                        <div class="w-full bg-teal-200 rounded-full h-2 overflow-hidden">
+                                            <div id="ocrProgressBar" class="bg-tealbrand-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div id="ocrPreviewWrap" class="hidden mt-3 flex items-center gap-3">
+                                        <img id="ocrPreviewImg" src="" alt="Preview" class="h-14 w-20 object-cover rounded-lg border border-slate-300 shadow-sm">
+                                        <div class="text-[11px] text-slate-600" id="ocrResultHint">তথ্য যাচাই করে প্রয়োজনে ম্যানুয়ালি পরিবর্তন করুন।</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Add Service Item Card -->
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <h3 class="font-bold text-royal-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-cart-plus text-tealbrand-600"></i> সার্ভিস আইটেম যোগ করুন</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">সার্ভিস ক্যাটাগরি</label>
+                                        <select id="posCategory" onchange="populateSubServices()" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:ring-2 focus:ring-tealbrand-500 focus:outline-none"></select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">নির্দিষ্ট সার্ভিস</label>
+                                        <select id="posSubService" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:ring-2 focus:ring-tealbrand-500 focus:outline-none"></select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+                                    <div class="col-span-2 sm:col-span-2">
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">বিবরণ / পাসপোর্ট বা NID নং</label>
+                                        <input type="text" id="posItemDesc" placeholder="যেমন: ঢাকা-দুবাই / পাসপোর্ট নং" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">পরিমাণ (Qty)</label>
+                                        <input type="number" id="posQty" value="1" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">বিক্রয় মূল্য (৳) *</label>
+                                        <input type="number" id="posPrice" min="0" placeholder="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-end justify-between gap-3">
+                                    <div class="w-40">
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">ক্রয়/খরচ (ঐচ্ছিক ৳)</label>
+                                        <input type="number" id="posCost" min="0" placeholder="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                    </div>
+                                    <button type="button" onclick="addCartItem()" class="px-5 py-2.5 bg-royal-900 hover:bg-royal-800 text-white text-sm font-semibold rounded-xl shadow transition-all">
+                                        <i class="fa-solid fa-plus mr-1.5"></i> তালিকায় যোগ করুন
+                                    </button>
+                                </div>
+
+                                <!-- Cart Table -->
+                                <div class="mt-4 overflow-x-auto border border-slate-200 rounded-xl">
+                                    <table class="w-full text-sm text-left">
+                                        <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                            <tr>
+                                                <th class="px-3 py-2.5">সার্ভিস ও বিবরণ</th>
+                                                <th class="px-3 py-2.5 text-center">পরিমাণ</th>
+                                                <th class="px-3 py-2.5 text-right">দর</th>
+                                                <th class="px-3 py-2.5 text-right">মোট</th>
+                                                <th class="px-3 py-2.5 text-center">মুছুন</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="posCartBody" class="divide-y divide-slate-100">
+                                            <tr><td colspan="5" class="px-4 py-6 text-center text-slate-400 text-xs">এখনও কোনো সার্ভিস যোগ করা হয়নি</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Col: Summary & Checkout -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit sticky top-24">
+                            <h3 class="font-bold text-royal-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-file-invoice-dollar text-tealbrand-600"></i> বিলিং সারসংক্ষেপ</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>মোট বিল (Subtotal):</span>
+                                    <span class="font-bold text-slate-900" id="posSubtotal">৳0</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-slate-600">ডিসকাউন্ট (৳):</span>
+                                    <input type="number" id="posDiscount" value="0" min="0" oninput="calculatePosTotals()" class="w-28 px-2.5 py-1.5 border border-slate-200 rounded-lg text-right font-semibold focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
+                                </div>
+                                <div class="pt-3 border-t border-dashed border-slate-300 flex justify-between text-base font-bold text-royal-900">
+                                    <span>সর্বমোট প্রদেয়:</span>
+                                    <span id="posGrandTotal">৳0</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 pt-1">
+                                    <span class="text-emerald-700 font-medium">জমা / পরিশোধিত (৳):</span>
+                                    <input type="number" id="posPaid" value="0" min="0" oninput="calculatePosTotals()" class="w-28 px-2.5 py-1.5 border border-emerald-300 bg-emerald-50 rounded-lg text-right font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex justify-between items-center">
+                                    <span class="font-semibold text-amber-800">বকেয়া (Due):</span>
+                                    <span class="text-lg font-bold text-amber-700" id="posDue">৳0</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">পেমেন্ট মাধ্যম</label>
+                                    <select id="posPaymentMethod" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                                        <option value="নগদ (Cash)">নগদ (Cash)</option>
+                                        <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+                                        <option value="নগদ (Nagad)">নগদ (Nagad)</option>
+                                        <option value="রকেট (Rocket)">রকেট (Rocket)</option>
+                                        <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">কাজের অবস্থা</label>
+                                    <select id="posStatus" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                                        <option value="পেন্ডিং">নতুন / পেন্ডিং</option>
+                                        <option value="চলমান">চলমান (Processing)</option>
+                                        <option value="সম্পন্ন">সম্পন্ন (Completed)</option>
+                                        <option value="ডেলিভারি হয়েছে">ডেলিভারি হয়েছে</option>
+                                    </select>
+                                </div>
+                                <button type="button" onclick="saveInvoice()" class="w-full py-3 mt-2 bg-gradient-to-r from-tealbrand-600 to-royal-900 hover:from-tealbrand-700 hover:to-royal-800 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i> বিল সেভ ও রসিদ প্রিন্ট করুন
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CUSTOMERS & DUE LEDGER VIEW -->
+                <section id="view-customers" class="page-view hidden space-y-5 fade-in">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <h3 class="font-bold text-royal-900 flex items-center gap-2"><i class="fa-solid fa-users text-tealbrand-600"></i> কাস্টমার তালিকা ও বকেয়া এলার্ট</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <input type="text" id="customerSearch" oninput="renderCustomersTable()" placeholder="নাম, আইডি বা মোবাইল খুঁজুন..." class="px-3.5 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                <select id="customerFilter" onchange="renderCustomersTable()" class="px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                                    <option value="all">সকল কাস্টমার</option>
+                                    <option value="due">শুধু বকেয়া কাস্টমার</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-4 py-3">আইডি</th>
+                                        <th class="px-4 py-3">নাম ও মোবাইল</th>
+                                        <th class="px-4 py-3 text-right">মোট বিল</th>
+                                        <th class="px-4 py-3 text-right">জমা</th>
+                                        <th class="px-4 py-3 text-right">বকেয়া</th>
+                                        <th class="px-4 py-3 text-center">অ্যাকশন ও এলার্ট</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. ORDERS & WORK STATUS VIEW -->
+                <section id="view-orders" class="page-view hidden space-y-5 fade-in">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <h3 class="font-bold text-royal-900 flex items-center gap-2"><i class="fa-solid fa-list-check text-tealbrand-600"></i> কাজের অবস্থা ও অর্ডার ট্র্যাকার</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <input type="text" id="orderSearch" oninput="renderOrdersTable()" placeholder="রসিদ নং বা নাম খুঁজুন..." class="px-3.5 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50 focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                <select id="orderStatusFilter" onchange="renderOrdersTable()" class="px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                                    <option value="all">সকল অবস্থা</option>
+                                    <option value="পেন্ডিং">পেন্ডিং</option>
+                                    <option value="চলমান">চলমান</option>
+                                    <option value="সম্পন্ন">সম্পন্ন</option>
+                                    <option value="ডেলিভারি হয়েছে">ডেলিভারি হয়েছে</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-4 py-3">রসিদ নং</th>
+                                        <th class="px-4 py-3">কাস্টমার</th>
+                                        <th class="px-4 py-3">সার্ভিস সমূহ</th>
+                                        <th class="px-4 py-3 text-right">বিল / বকেয়া</th>
+                                        <th class="px-4 py-3">অবস্থা</th>
+                                        <th class="px-4 py-3 text-center">অ্যাকশন</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ordersTableBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. INCOME & EXPENSE LEDGER VIEW -->
+                <section id="view-finance" class="page-view hidden space-y-5 fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm bg-emerald-50/40">
+                            <div class="text-xs font-medium text-emerald-700">মোট আয় (পরিশোধিত বিল)</div>
+                            <div class="text-2xl font-bold text-emerald-800 mt-1" id="finIncome">৳0</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-rose-200 shadow-sm bg-rose-50/40">
+                            <div class="text-xs font-medium text-rose-700">মোট ব্যয় (অফিস ও খরচ)</div>
+                            <div class="text-2xl font-bold text-rose-800 mt-1" id="finExpense">৳0</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-blue-200 shadow-sm bg-blue-50/40 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-medium text-royal-900">নিট ক্যাশ ব্যালেন্স</div>
+                                <div class="text-2xl font-bold text-royal-900 mt-1" id="finBalance">৳0</div>
+                            </div>
+                            <button type="button" onclick="printFinancialReport()" class="px-3.5 py-2 bg-royal-900 hover:bg-royal-800 text-white text-xs font-semibold rounded-xl shadow">
+                                <i class="fa-solid fa-print mr-1"></i> রিপোর্ট
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                            <h3 class="font-bold text-royal-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-minus-circle text-rose-600"></i> নতুন ব্যয় / খরচ যোগ করুন</h3>
+                            <form onsubmit="addExpense(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">খরচের খাত</label>
+                                    <select id="expCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                                        <option value="দোকান ভাড়া">দোকান ভাড়া</option>
+                                        <option value="বিদ্যুৎ ও ইন্টারনেট">বিদ্যুৎ ও ইন্টারনেট</option>
+                                        <option value="প্রিন্টিং পেপার ও কালি">প্রিন্টিং পেপার ও কালি</option>
+                                        <option value="কর্মচারী বেতন">কর্মচারী বেতন</option>
+                                        <option value="অন্যান্য খরচ">অন্যান্য খরচ</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">বিবরণ *</label>
+                                    <input type="text" id="expDesc" required placeholder="খরচের সংক্ষিপ্ত বিবরণ" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">টাকা (৳) *</label>
+                                        <input type="number" id="expAmount" required min="1" placeholder="0" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">তারিখ</label>
+                                        <input type="date" id="expDate" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl shadow text-sm">
+                                    <i class="fa-solid fa-plus mr-1"></i> খরচ সেভ করুন
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-royal-900 mb-3">ব্যয়ের খতিয়ান</h3>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                        <tr>
+                                            <th class="px-4 py-2.5">তারিখ</th>
+                                            <th class="px-4 py-2.5">খাত ও বিবরণ</th>
+                                            <th class="px-4 py-2.5">এন্ট্রি করেছেন</th>
+                                            <th class="px-4 py-2.5 text-right">টাকা</th>
+                                            <th class="px-4 py-2.5 text-center">মুছুন</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="expensesTableBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. INVENTORY VIEW -->
+                <section id="view-inventory" class="page-view hidden space-y-5 fade-in">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                            <h3 class="font-bold text-royal-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-box-open text-tealbrand-600"></i> নতুন স্টক আইটেম</h3>
+                            <form onsubmit="addInventoryItem(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">পণ্যের নাম *</label>
+                                    <input type="text" id="invName" required placeholder="যেমন: A4 পেপার রিম" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">ক্যাটাগরি</label>
+                                    <select id="invCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                                        <option value="প্রিন্টিং ও স্টেশনারি">প্রিন্টিং ও স্টেশনারি</option>
+                                        <option value="আইডি কার্ড ও লেমিনেটিং">আইডি কার্ড ও লেমিনেটিং</option>
+                                        <option value="অন্যান্য অফিস সামগ্রী">অন্যান্য অফিস সামগ্রী</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">পরিমাণ *</label>
+                                        <input type="number" id="invQty" required min="0" value="1" class="w-full px-2.5 py-2 border border-slate-200 rounded-xl text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">একক</label>
+                                        <input type="text" id="invUnit" placeholder="পিস/রিম" class="w-full px-2.5 py-2 border border-slate-200 rounded-xl text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">সতর্কতা স্তর</label>
+                                        <input type="number" id="invMin" min="1" value="5" class="w-full px-2.5 py-2 border border-slate-200 rounded-xl text-sm">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold rounded-xl shadow text-sm">
+                                    <i class="fa-solid fa-plus mr-1"></i> স্টক যোগ করুন
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-royal-900 mb-3">বর্তমান স্টক তালিকা</h3>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                        <tr>
+                                            <th class="px-4 py-3">আইটেম</th>
+                                            <th class="px-4 py-3">ক্যাটাগরি</th>
+                                            <th class="px-4 py-3 text-center">মজুদ</th>
+                                            <th class="px-4 py-3 text-center">অবস্থা</th>
+                                            <th class="px-4 py-3 text-center">অ্যাকশন</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventoryTableBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. SERVICE MANAGEMENT VIEW -->
+                <section id="view-services" class="page-view hidden space-y-5 fade-in">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                            <h3 class="font-bold text-royal-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-plus-circle text-tealbrand-600"></i> নতুন সার্ভিস যোগ করুন</h3>
+                            <form onsubmit="addCustomService(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">ক্যাটাগরি নির্বাচন করুন</label>
+                                    <select id="srvCategorySelect" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-slate-50"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-600 mb-1">নতুন সার্ভিসের নাম *</label>
+                                    <input type="text" id="srvNewName" required placeholder="যেমন: ম্যানপাওয়ার ক্লিয়ারেন্স, BMET" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                                </div>
+                                <button type="submit" class="w-full py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold rounded-xl shadow transition-all text-sm">
+                                    <i class="fa-solid fa-plus mr-1"></i> সার্ভিস যোগ করুন
+                                </button>
+                                <p class="text-[11px] text-slate-500"><i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i>শুধুমাত্র এডমিন নতুন সার্ভিস যোগ ও ডিলিট করতে পারবেন।</p>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-royal-900 mb-4">সকল সার্ভিস তালিকা (ক্যাটাগরি অনুযায়ী)</h3>
+                            <div id="manageServicesList" class="space-y-4"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. SETTINGS & GOOGLE SHEETS SYNC VIEW -->
+                <section id="view-settings" class="page-view hidden space-y-6 fade-in">
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="mb-4">
+                            <h3 class="font-bold text-royal-900 text-lg flex items-center gap-2"><i class="fa-solid fa-table text-emerald-600"></i> গুগল সিটস (Google Sheets) ও গিটহাব মাল্টি-ডিভাইস সিঙ্ক</h3>
+                            <p class="text-xs text-slate-500 mt-1">এই ফাইলটি GitHub Pages-এ হোস্ট করুন এবং নিচের Google Apps Script কোডটি Google Sheets-এ Deploy করে Web App URL এখানে দিন।</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                            <input type="url" id="gsheetUrlInput" placeholder="https://script.google.com/macros/s/...../exec" class="flex-1 px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                            <button type="button" onclick="saveGsheetUrl()" class="px-5 py-2.5 bg-royal-900 hover:bg-royal-800 text-white text-sm font-semibold rounded-xl shadow transition-all">
+                                <i class="fa-solid fa-save mr-1"></i> URL সেভ করুন
+                            </button>
+                            <button type="button" onclick="syncWithGoogleSheets()" class="px-5 py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-sm font-semibold rounded-xl shadow transition-all">
+                                <i class="fa-solid fa-rotate mr-1"></i> সিঙ্ক করুন
+                            </button>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-slate-700">রেডি-টু-কপি Google Apps Script (Code.gs):</span>
+                                <button type="button" onclick="copyAppsScript()" class="text-xs bg-slate-100 hover:bg-slate-200 text-royal-900 px-3 py-1 rounded-lg font-medium border border-slate-200">
+                                    <i class="fa-solid fa-copy mr-1"></i> কোড কপি করুন
+                                </button>
+                            </div>
+                            <pre id="appsScriptCode" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-[11px] overflow-x-auto max-h-56 leading-relaxed font-mono">// হক্কানী ট্রাভেল্স এন্ড ডিজিটাল সেন্টার - Google Sheets Backend
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    var payload = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    saveSheet(ss, 'Customers', payload.customers || []);
+    saveSheet(ss, 'Orders', payload.orders || []);
+    saveSheet(ss, 'Expenses', payload.expenses || []);
+    saveSheet(ss, 'Inventory', payload.inventory || []);
+    saveSheet(ss, 'Users', payload.users || []);
+    return ContentService.createTextOutput(JSON.stringify({status: 'ok', message: 'সকল তথ্য সংরক্ষিত হয়েছে'}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({status: 'error', message: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ContentService.createTextOutput(JSON.stringify({
+    status: 'ok',
+    customers: readSheet(ss, 'Customers'),
+    orders: readSheet(ss, 'Orders'),
+    expenses: readSheet(ss, 'Expenses'),
+    inventory: readSheet(ss, 'Inventory'),
+    users: readSheet(ss, 'Users')
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function saveSheet(ss, name, data) {
+  var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+  sheet.clearContents();
+  if (!data.length) return;
+  var headers = Object.keys(data[0]);
+  var rows = [headers];
+  data.forEach(function(item) {
+    rows.push(headers.map(function(h) {
+      return typeof item[h] === 'object' ? JSON.stringify(item[h]) : (item[h] ?? '');
+    }));
+  });
+  sheet.getRange(1, 1, rows.length, headers.length).setValues(rows);
+}
+
+function readSheet(ss, name) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) return [];
+  var values = sheet.getDataRange().getValues();
+  if (values.length < 2) return [];
+  var headers = values[0];
+  return values.slice(1).map(function(row) {
+    var obj = {};
+    headers.forEach(function(h, i) {
+      var val = row[i];
+      if (typeof val === 'string' && (val.startsWith('[') || val.startsWith('{'))) {
+        try { val = JSON.parse(val); } catch(e) {}
+      }
+      obj[h] = val;
+    });
+    return obj;
+  });
+}</pre>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-royal-900 mb-3 flex items-center gap-2"><i class="fa-solid fa-user-shield text-tealbrand-600"></i> ইমপ্লয়ী তালিকা</h3>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="w-full text-sm text-left">
+                                    <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                        <tr>
+                                            <th class="px-3 py-2.5">নাম ও ইউজারনেম</th>
+                                            <th class="px-3 py-2.5">রোল</th>
+                                            <th class="px-3 py-2.5 text-center">অ্যাকশন</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-royal-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-database text-goldbrand-500"></i> ডাটা ব্যাকআপ ও রিস্টোর</h3>
+                                <p class="text-xs text-slate-500 mb-4">নিরাপত্তার জন্য নিয়মিত JSON ব্যাকআপ ডাউনলোড করে রাখুন।</p>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" onclick="exportBackup()" class="px-4 py-2.5 bg-royal-900 hover:bg-royal-800 text-white text-sm font-semibold rounded-xl shadow flex items-center gap-2">
+                                    <i class="fa-solid fa-download"></i> ব্যাকআপ ডাউনলোড
+                                </button>
+                                <label class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-xl border border-slate-300 cursor-pointer flex items-center gap-2">
+                                    <i class="fa-solid fa-upload"></i> রিস্টোর করুন
+                                    <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Collect Due Modal -->
+    <div id="dueModal" class="fixed inset-0 z-50 bg-slate-900/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-royal-900 text-lg"><i class="fa-solid fa-hand-holding-dollar text-tealbrand-600 mr-2"></i>বকেয়া আদায় করুন</h3>
+                <button type="button" onclick="closeModal('dueModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-1">
+                <div>কাস্টমার: <strong id="dueModalCustName"></strong> (<span id="dueModalCustId"></span>)</div>
+                <div>মোট বকেয়া: <strong class="text-amber-700" id="dueModalCurrentDue">৳0</strong></div>
+            </div>
+            <form onsubmit="submitDuePayment(event)" class="space-y-3">
+                <input type="hidden" id="dueModalCustIdInput">
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">আদায়ের পরিমাণ (৳) *</label>
+                    <input type="number" id="duePayAmount" required min="1" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm font-bold focus:ring-2 focus:ring-tealbrand-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">পেমেন্ট মাধ্যম</label>
+                    <select id="duePayMethod" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-slate-50">
+                        <option value="নগদ (Cash)">নগদ (Cash)</option>
+                        <option value="বিকাশ (bKash)">বিকাশ (bKash)</option>
+                        <option value="নগদ (Nagad)">নগদ (Nagad)</option>
+                        <option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option>
+                    </select>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('dueModal')" class="flex-1 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-sm">বাতিল</button>
+                    <button type="submit" class="flex-1 py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-semibold rounded-xl text-sm shadow">আদায় সেভ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Print Invoice / Report Modal -->
+    <div id="printModal" class="fixed inset-0 z-50 bg-slate-900/70 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+            <div class="no-print bg-royal-900 text-white px-5 py-3 flex items-center justify-between">
+                <span class="font-semibold text-sm"><i class="fa-solid fa-print mr-2"></i>প্রিন্ট প্রিভিউ</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.print()" class="px-3.5 py-1.5 bg-goldbrand-500 hover:bg-goldbrand-600 text-royal-950 font-bold text-xs rounded-lg"><i class="fa-solid fa-print mr-1"></i> প্রিন্ট করুন</button>
+                    <button type="button" onclick="closeModal('printModal')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+            </div>
+            <div id="printArea" class="p-6 sm:p-8 bg-white text-slate-900"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. MASTER SERVICE CATALOG (ALL 6 CATEGORIES)
+        // ==========================================
+        let SERVICE_CATALOG = [
+            {
+                id: 'air_ticket',
+                name: '১. এয়ার টিকিট বুকিং',
+                icon: 'fa-plane-departure',
+                color: 'from-blue-600 to-royal-900',
+                items: ['দেশি ও আন্তর্জাতিক বিমান টিকিট', 'টিকিট রিইস্যু ও তারিখ পরিবর্তন', 'টিকিট ক্যানসেল ও রিফান্ড সহায়তা']
+            },
+            {
+                id: 'visa',
+                name: '২. ভিসা সার্ভিস',
+                icon: 'fa-passport',
+                color: 'from-teal-500 to-emerald-700',
+                items: ['ভারতসহ বিভিন্ন দেশের ভিসা প্রসেসিং', 'ইউরোপ ও অন্যান্য দেশের ভিসা সহায়তা', 'মেডিকেল ও ট্যুরিস্ট ভিসা']
+            },
+            {
+                id: 'hajj_umrah',
+                name: '৩. হজ ও ওমরাহ সার্ভিস',
+                icon: 'fa-kaaba',
+                color: 'from-amber-500 to-yellow-700',
+                items: ['পবিত্র হজ পালনে সহযোগিতা', 'ওমরাহ প্যাকেজ ও প্রসেসিং', 'যাতায়াত ও প্রয়োজনীয় কাগজপত্রের সহায়তা']
+            },
+            {
+                id: 'passport',
+                name: '৪. পাসপোর্ট সার্ভিস',
+                icon: 'fa-book-atlas',
+                color: 'from-indigo-500 to-blue-800',
+                items: ['নতুন পাসপোর্ট আবেদন', 'পাসপোর্ট নবায়ন', 'পাসপোর্ট সংশোধন ও আবেদন সংক্রান্ত সহায়তা']
+            },
+            {
+                id: 'digital',
+                name: '৫. অনলাইন ও ডিজিটাল সার্ভিস',
+                icon: 'fa-globe',
+                color: 'from-cyan-600 to-teal-800',
+                items: ['অনলাইন আবেদন ও নিবন্ধন', 'পুলিশ ক্লিয়ারেন্স আবেদন', 'জমির পর্চা, নামজারি ও খাজনা', 'বিভিন্ন সরকারি-বেসরকারি অনলাইন সেবা']
+            },
+            {
+                id: 'computer',
+                name: '৬. কম্পিউটার ও প্রিন্টিং সার্ভিস',
+                icon: 'fa-print',
+                color: 'from-slate-600 to-slate-800',
+                items: ['বাংলা ও ইংরেজি কম্পোজ', 'প্রিন্ট, ফটোকপি ও স্ক্যান', 'ছবি প্রিন্ট ও আইডি কার্ড তৈরি', 'প্রয়োজনীয় ডকুমেন্ট প্রস্তুত']
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE & INTERNAL ADMIN CONFIG
+        // ==========================================
+        const STORAGE_KEY = 'HTC_POS_DATA_V2';
+        const DEFAULT_ADMIN = {
+            username: 'Abubakar',
+            password: 'Htc529587',
+            name: 'এডমিন (পরিচালক)',
+            phone: '01711651029',
+            role: 'admin'
+        };
+
+        let appState = {
+            currentUser: null,
+            gsheetUrl: '',
+            serviceCatalog: null,
+            users: [{ ...DEFAULT_ADMIN }],
+            customers: [
+                { id: 'HTC-1001', name: 'মোঃ কামরুল ইসলাম', phone: '01711223344', address: 'মাদারীপুর সদর' },
+                { id: 'HTC-1002', name: 'নাসরিন আক্তার', phone: '01811998877', address: 'কালির বাজার' },
+                { id: 'HTC-1003', name: 'সাইফুল ইসলাম', phone: '01912345678', address: 'মাদারীপুর' }
+            ],
+            orders: [
+                {
+                    invoiceNo: 'INV-1001',
+                    date: new Date().toISOString().split('T')[0],
+                    customerId: 'HTC-1001',
+                    customerName: 'মোঃ কামরুল ইসলাম',
+                    customerPhone: '01711223344',
+                    items: [
+                        { category: '১. এয়ার টিকিট বুকিং', service: 'দেশি ও আন্তর্জাতিক বিমান টিকিট', desc: 'ঢাকা - দুবাই', qty: 1, price: 48500, cost: 46000 },
+                        { category: '২. ভিসা সার্ভিস', service: 'মেডিকেল ও ট্যুরিস্ট ভিসা', desc: 'দুবাই ট্যুরিস্ট ভিসা', qty: 1, price: 11500, cost: 10000 }
+                    ],
+                    subtotal: 60000, discount: 500, total: 59500, paid: 40000, due: 19500,
+                    paymentMethod: 'বিকাশ (bKash)', status: 'চলমান', createdBy: 'admin'
+                },
+                {
+                    invoiceNo: 'INV-1002',
+                    date: new Date().toISOString().split('T')[0],
+                    customerId: 'HTC-1002',
+                    customerName: 'নাসরিন আক্তার',
+                    customerPhone: '01811998877',
+                    items: [
+                        { category: '৩. হজ ও ওমরাহ সার্ভিস', service: 'ওমরাহ প্যাকেজ ও প্রসেসিং', desc: '১৪ দিনের ওমরাহ প্যাকেজ', qty: 1, price: 135000, cost: 125000 }
+                    ],
+                    subtotal: 135000, discount: 0, total: 135000, paid: 100000, due: 35000,
+                    paymentMethod: 'ব্যাংক ট্রান্সফার', status: 'পেন্ডিং', createdBy: 'admin'
+                },
+                {
+                    invoiceNo: 'INV-1003',
+                    date: new Date().toISOString().split('T')[0],
+                    customerId: 'HTC-1003',
+                    customerName: 'সাইফুল ইসলাম',
+                    customerPhone: '01912345678',
+                    items: [
+                        { category: '৬. কম্পিউটার ও প্রিন্টিং সার্ভিস', service: 'বাংলা ও ইংরেজি কম্পোজ', desc: 'দলিল ও সিভি টাইপ', qty: 5, price: 100, cost: 20 }
+                    ],
+                    subtotal: 500, discount: 0, total: 500, paid: 500, due: 0,
+                    paymentMethod: 'নগদ (Cash)', status: 'ডেলিভারি হয়েছে', createdBy: 'admin'
+                }
+            ],
+            expenses: [
+                { id: 'EXP-1', date: new Date().toISOString().split('T')[0], category: 'দোকান ভাড়া', desc: 'চলতি মাসের অফিস ভাড়া', amount: 12000, createdBy: 'admin' },
+                { id: 'EXP-2', date: new Date().toISOString().split('T')[0], category: 'প্রিন্টিং পেপার ও কালি', desc: 'A4 পেপার ৫ রিম', amount: 2750, createdBy: 'admin' }
+            ],
+            inventory: [
+                { id: 'INV-1', name: 'A4 প্রিন্টিং পেপার (রিম)', category: 'প্রিন্টিং ও স্টেশনারি', qty: 12, unit: 'রিম', min: 5 },
+                { id: 'INV-2', name: 'গ্লসি ফটো পেপার', category: 'প্রিন্টিং ও স্টেশনারি', qty: 3, unit: 'প্যাকেট', min: 5 },
+                { id: 'INV-3', name: 'আইডি কার্ড হোল্ডার ও ফিতা', category: 'আইডি কার্ড ও লেমিনেটিং', qty: 45, unit: 'পিস', min: 15 }
+            ]
+        };
+
+        let posCart = [];
+        let serviceChartInstance = null;
+
+        // ==========================================
+        // 3. SAFE INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                loadState();
+                startSliders();
+                updateLiveDate();
+                initPosDropdowns();
+                renderServiceCards();
+
+                const expDateEl = document.getElementById('expDate');
+                if (expDateEl) expDateEl.value = new Date().toISOString().split('T')[0];
+
+                const savedUser = sessionStorage.getItem('HTC_USER');
+                if (savedUser) {
+                    appState.currentUser = JSON.parse(savedUser);
+                    showMainApp();
+                }
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        });
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                    if (Array.isArray(appState.serviceCatalog) && appState.serviceCatalog.length) {
+                        SERVICE_CATALOG = appState.serviceCatalog;
+                    }
+                } catch (e) {
+                    console.error('Failed to parse localStorage', e);
+                }
+            }
+            if (!appState.users.some(u => u.username === DEFAULT_ADMIN.username)) {
+                appState.users.unshift({ ...DEFAULT_ADMIN });
+            }
+            const gUrlEl = document.getElementById('gsheetUrlInput');
+            const syncEl = document.getElementById('syncStatusText');
+            if (appState.gsheetUrl && gUrlEl) {
+                gUrlEl.value = appState.gsheetUrl;
+                if (syncEl) syncEl.textContent = 'গুগল সিটস সংযুক্ত';
+            }
+        }
+
+        function saveState() {
+            try {
+                const toSave = { ...appState, serviceCatalog: SERVICE_CATALOG };
+                delete toSave.currentUser;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+            } catch (e) {
+                console.error('Save error:', e);
+            }
+        }
+
+        function updateLiveDate() {
+            const el = document.getElementById('liveDateDisplay');
+            if (el) {
+                el.textContent = new Date().toLocaleDateString('bn-BD', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                });
+            }
+        }
+
+        // ==========================================
+        // 4. ANIMATED TOURISM SLIDER
+        // ==========================================
+        let authSlideIdx = 0;
+        let dashSlideIdx = 0;
+        const authCaptions = [
+            'পবিত্র হজ ও ওমরাহ প্যাকেজ, দেশি-বিদেশি এয়ার টিকিট বুকিং, ভিসা প্রসেসিং এবং সকল প্রকার অনলাইন ও কম্পিউটার সার্ভিস।',
+            'দেশি ও আন্তর্জাতিক এয়ার টিকিট বুকিং, রিইস্যু ও রিফান্ড সহায়তায় দ্রুততম ও বিশ্বস্ত সেবা।',
+            'সৌন্দর্যমণ্ডিত ভ্রমণ ও ট্যুরিস্ট ভিসা সহায়তায় আমরা আছি আপনার পাশে।',
+            'ভারত, ইউরোপ, দুবাই ও বিশ্বের যেকোনো দেশের ভিসা প্রসেসিং ও পাসপোর্ট সেবা।'
+        ];
+        const dashTitles = [
+            'এয়ার টিকিট, ভিসা, হজ-ওমরাহ ও সকল ডিজিটাল সেবার পূর্ণাঙ্গ হিসাব',
+            'দেশি-বিদেশি বিমান টিকিট, রিইস্যু ও রিফান্ড সেবায় বিশ্বস্ত প্রতিষ্ঠান',
+            'ট্যুরিস্ট ও মেডিকেল ভিসা প্রসেসিং এবং পাসপোর্ট সহায়তা',
+            'দুবাই, সৌদি আরব ও ইউরোপসহ বিশ্বের সকল দেশের ভিসা প্রসেসিং'
+        ];
+
+        function moveAuthSlide(dir) {
+            const slides = document.querySelectorAll('#authScreen .slide');
+            const dots = document.getElementById('authSlideDots');
+            if (!slides.length || !dots) return;
+            slides[authSlideIdx].classList.remove('active');
+            if (dots.children[authSlideIdx]) dots.children[authSlideIdx].className = 'h-1.5 w-2 rounded-full transition-all bg-white/40 cursor-pointer';
+            authSlideIdx = (authSlideIdx + dir + slides.length) % slides.length;
+            slides[authSlideIdx].classList.add('active');
+            if (dots.children[authSlideIdx]) dots.children[authSlideIdx].className = 'h-1.5 w-8 rounded-full transition-all bg-goldbrand-400 cursor-pointer';
+            const capEl = document.getElementById('authSlideCaption');
+            if (capEl) capEl.textContent = authCaptions[authSlideIdx];
+        }
+
+        function moveDashSlide(dir) {
+            const slides = document.querySelectorAll('.dash-slide');
+            if (!slides.length) return;
+            slides[dashSlideIdx].classList.remove('active');
+            dashSlideIdx = (dashSlideIdx + dir + slides.length) % slides.length;
+            slides[dashSlideIdx].classList.add('active');
+            const titleEl = document.getElementById('dashSlideTitle');
+            if (titleEl) titleEl.textContent = dashTitles[dashSlideIdx];
+        }
+
+        function startSliders() {
+            const authSlides = document.querySelectorAll('#authScreen .slide');
+            const dotsContainer = document.getElementById('authSlideDots');
+            if (dotsContainer && authSlides.length) {
+                dotsContainer.innerHTML = '';
+                authSlides.forEach((_, idx) => {
+                    const dot = document.createElement('span');
+                    dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-8 bg-goldbrand-400' : 'w-2 bg-white/40'}`;
+                    dot.onclick = () => {
+                        authSlides[authSlideIdx].classList.remove('active');
+                        dotsContainer.children[authSlideIdx].className = 'h-1.5 w-2 rounded-full transition-all bg-white/40 cursor-pointer';
+                        authSlideIdx = idx;
+                        authSlides[authSlideIdx].classList.add('active');
+                        dotsContainer.children[authSlideIdx].className = 'h-1.5 w-8 rounded-full transition-all bg-goldbrand-400 cursor-pointer';
+                        const capEl = document.getElementById('authSlideCaption');
+                        if (capEl) capEl.textContent = authCaptions[authSlideIdx];
+                    };
+                    dotsContainer.appendChild(dot);
+                });
+            }
+            setInterval(() => moveAuthSlide(1), 5500);
+            setInterval(() => moveDashSlide(1), 6000);
+        }
+
+        // ==========================================
+        // 5. AUTHENTICATION & ROLE CONTROL
+        // ==========================================
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+            document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+            document.getElementById('tabLoginBtn').className = isLogin
+                ? 'flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-royal-900 shadow-sm transition-all'
+                : 'flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-royal-900 transition-all';
+            document.getElementById('tabSignupBtn').className = !isLogin
+                ? 'flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-royal-900 shadow-sm transition-all'
+                : 'flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-royal-900 transition-all';
+        }
+
+        function togglePwd(id) {
+            const el = document.getElementById(id);
+            if (el) el.type = el.type === 'password' ? 'text' : 'password';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const user = appState.users.find(u => u.username === username && u.password === password);
+            if (!user) {
+                showToast('ভুল ইউজারনেম অথবা পাসওয়ার্ড!', 'error');
+                return;
+            }
+            appState.currentUser = user;
+            sessionStorage.setItem('HTC_USER', JSON.stringify(user));
+            showToast(`স্বাগতম, ${user.name}!`, 'success');
+            showMainApp();
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const username = document.getElementById('signupUsername').value.trim();
+            const password = document.getElementById('signupPassword').value;
+
+            if (appState.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showToast('এই ইউজারনেমটি ইতিমধ্যে ব্যবহৃত হয়েছে!', 'error');
+                return;
+            }
+            appState.users.push({ username, password, name, phone, role: 'employee' });
+            saveState();
+            showToast('ইমপ্লয়ী একাউন্ট সফলভাবে তৈরি হয়েছে! এখন লগইন করুন।', 'success');
+            switchAuthTab('login');
+            document.getElementById('loginUsername').value = username;
+            e.target.reset();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('HTC_USER');
+            appState.currentUser = null;
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            showToast('সফলভাবে লগআউট হয়েছে।', 'info');
+        }
+
+        function isAdmin() {
+            return appState.currentUser && appState.currentUser.role === 'admin';
+        }
+
+        function showMainApp() {
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            const u = appState.currentUser;
+            document.getElementById('sidebarUserName').textContent = u.name;
+            document.getElementById('sidebarUserInitial').textContent = u.name.charAt(0).toUpperCase();
+            document.getElementById('sidebarUserRoleBadge').innerHTML = isAdmin()
+                ? '<span class="text-goldbrand-400"><i class="fa-solid fa-crown mr-1"></i>এডমিন</span>'
+                : '<span class="text-teal-300"><i class="fa-solid fa-user-tie mr-1"></i>ইমপ্লয়ী</span>';
+
+            refreshAllViews();
+            navigate('dashboard');
+        }
+
+        // ==========================================
+        // 6. NAVIGATION
+        // ==========================================
+        const PAGE_TITLES = {
+            dashboard: 'ড্যাশবোর্ড ও সারসংক্ষেপ',
+            pos: 'পস ও মাল্টি-সার্ভিস বিলিং',
+            customers: 'কাস্টমার ম্যানেজমেন্ট ও বকেয়া হিসাব',
+            orders: 'কাজের অবস্থা ও রসিদ ট্র্যাকার',
+            finance: 'আয় ও ব্যয়ের স্বচ্ছ হিসাব',
+            inventory: 'ইনভেন্টরি ও স্টক ম্যানেজমেন্ট',
+            services: 'সার্ভিস ম্যানেজমেন্ট',
+            settings: 'গুগল সিটস সিঙ্ক ও সেটিংস'
+        };
+
+        function navigate(viewId) {
+            document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.remove('hidden');
+            const titleEl = document.getElementById('pageTitle');
+            if (titleEl) titleEl.textContent = PAGE_TITLES[viewId] || 'ড্যাশবোর্ড';
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === viewId;
+                btn.className = active
+                    ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all bg-tealbrand-600 text-white shadow'
+                    : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/10 hover:text-white';
+            });
+            toggleSidebar(false);
+            if (viewId === 'dashboard') updateDashboard();
+            if (viewId === 'pos') populateExistingCustomersDropdown();
+            if (viewId === 'customers') renderCustomersTable();
+            if (viewId === 'orders') renderOrdersTable();
+            if (viewId === 'finance') renderExpensesTable();
+            if (viewId === 'inventory') renderInventoryTable();
+            if (viewId === 'services') renderServiceManagement();
+            if (viewId === 'settings') renderUsersTable();
+        }
+
+        function toggleSidebar(show) {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebarBackdrop');
+            if (!sb || !bd) return;
+            if (show) {
+                sb.classList.remove('-translate-x-full');
+                bd.classList.remove('hidden');
+            } else {
+                sb.classList.add('-translate-x-full');
+                bd.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 7. HELPERS
+        // ==========================================
+        function formatBDT(num) {
+            return '৳' + Number(num || 0).toLocaleString('en-IN');
+        }
+
+        function showToast(msg, type = 'info') {
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-royal-900 text-white',
+                warning: 'bg-amber-500 text-white'
+            };
+            const el = document.createElement('div');
+            el.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-auto fade-in`;
+            el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${msg}</span>`;
+            const container = document.getElementById('toastContainer');
+            if (container) {
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 3500);
+            }
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function refreshAllViews() {
+            updateDashboard();
+            populateExistingCustomersDropdown();
+            resetPosCustomer();
+            renderCustomersTable();
+            renderOrdersTable();
+            renderExpensesTable();
+            renderInventoryTable();
+            renderServiceManagement();
+            renderUsersTable();
+        }
+
+        // ==========================================
+        // 8. DASHBOARD & CHARTS
+        // ==========================================
+        function renderServiceCards() {
+            const grid = document.getElementById('serviceCardsGrid');
+            if (!grid) return;
+            grid.innerHTML = SERVICE_CATALOG.map(cat => `
+                <div onclick="quickSelectService('${cat.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md hover:border-tealbrand-500 transition-all group">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} text-white flex items-center justify-center shadow">
+                            <i class="fa-solid ${cat.icon}"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-royal-900 group-hover:text-tealbrand-600 transition-colors">${cat.name}</h4>
+                    </div>
+                    <ul class="text-xs text-slate-600 space-y-1 pl-1">
+                        ${cat.items.map(i => `<li><i class="fa-solid fa-check text-tealbrand-500 mr-1.5 text-[10px]"></i>${i}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        function quickSelectService(catId) {
+            navigate('pos');
+            const sel = document.getElementById('posCategory');
+            if (sel) {
+                sel.value = catId;
+                populateSubServices();
+            }
+        }
+
+        function updateDashboard() {
+            const totalIncome = appState.orders.reduce((s, o) => s + Number(o.paid || 0), 0);
+            const totalExpense = appState.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+            const totalDue = appState.orders.reduce((s, o) => s + Number(o.due || 0), 0);
+            const pendingWorks = appState.orders.filter(o => o.status === 'পেন্ডিং' || o.status === 'চলমান').length;
+
+            document.getElementById('kpiTotalIncome').textContent = formatBDT(totalIncome);
+            document.getElementById('kpiTotalExpense').textContent = formatBDT(totalExpense);
+            document.getElementById('kpiNetProfit').textContent = formatBDT(totalIncome - totalExpense);
+            document.getElementById('kpiTotalDue').textContent = formatBDT(totalDue);
+            document.getElementById('kpiTotalCustomers').textContent = appState.customers.length;
+            document.getElementById('kpiPendingWorks').textContent = pendingWorks;
+
+            const dueListEl = document.getElementById('dashDueList');
+            const customersWithDue = getCustomerSummaries().filter(c => c.due > 0);
+            if (!customersWithDue.length) {
+                dueListEl.innerHTML = `<div class="text-center text-slate-400 text-xs py-8"><i class="fa-solid fa-face-smile text-2xl mb-1 text-emerald-400 block"></i>কারও কাছে কোনো বকেয়া নেই!</div>`;
+            } else {
+                dueListEl.innerHTML = customersWithDue.slice(0, 5).map(c => `
+                    <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-slate-900 truncate">${c.name} <span class="text-slate-500 font-normal">(${c.id})</span></div>
+                            <div class="text-xs font-bold text-amber-700 mt-0.5">বকেয়া: ${formatBDT(c.due)}</div>
+                        </div>
+                        <button type="button" onclick="sendWhatsAppDue('${c.id}')" class="shrink-0 w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow" title="হোয়াটসঅ্যাপ এলার্ট">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // Safe Chart.js render
+            try {
+                const canvas = document.getElementById('serviceChart');
+                if (canvas && typeof Chart !== 'undefined') {
+                    const ctx = canvas.getContext('2d');
+                    const catTotals = SERVICE_CATALOG.map(cat => {
+                        let sum = 0;
+                        appState.orders.forEach(o => {
+                            (o.items || []).forEach(it => {
+                                if (it.category === cat.name) sum += Number(it.price) * Number(it.qty);
+                            });
+                        });
+                        return sum;
+                    });
+                    if (serviceChartInstance) serviceChartInstance.destroy();
+                    serviceChartInstance = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['এয়ার টিকিট', 'ভিসা', 'হজ-ওমরাহ', 'পাসপোর্ট', 'অনলাইন', 'প্রিন্টিং'],
+                            datasets: [{
+                                label: 'মোট বিল (৳)',
+                                data: catTotals,
+                                backgroundColor: ['#0f2b5b', '#0d9488', '#f59e0b', '#4f46e5', '#0891b2', '#475569'],
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { y: { beginAtZero: true } }
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('Chart error:', e);
+            }
+        }
+
+        // ==========================================
+        // 9. POS & MULTI-SERVICE BILLING
+        // ==========================================
+        function initPosDropdowns() {
+            const catSel = document.getElementById('posCategory');
+            if (!catSel) return;
+            catSel.innerHTML = SERVICE_CATALOG.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            populateSubServices();
+        }
+
+        function populateSubServices() {
+            const catSel = document.getElementById('posCategory');
+            const subSel = document.getElementById('posSubService');
+            if (!catSel || !subSel) return;
+            const cat = SERVICE_CATALOG.find(c => c.id === catSel.value) || SERVICE_CATALOG[0];
+            subSel.innerHTML = cat.items.map(i => `<option value="${i}">${i}</option>`).join('');
+        }
+
+        function populateExistingCustomersDropdown() {
+            const sel = document.getElementById('posExistingCustomer');
+            if (!sel) return;
+            sel.innerHTML = `<option value="">-- নতুন কাস্টমার তৈরি করুন --</option>` +
+                appState.customers.map(c => `<option value="${c.id}">${c.id} - ${c.name} (${c.phone})</option>`).join('');
+        }
+
+        function generateNextCustomerId() {
+            const maxNum = appState.customers.reduce((max, c) => {
+                const n = parseInt((c.id || '').replace(/\D/g, ''), 10);
+                return isNaN(n) ? max : Math.max(max, n);
+            }, 1000);
+            return `HTC-${maxNum + 1}`;
+        }
+
+        function resetPosCustomer() {
+            document.getElementById('posExistingCustomer').value = '';
+            document.getElementById('posCustId').value = generateNextCustomerId();
+            document.getElementById('posCustName').value = '';
+            document.getElementById('posCustPhone').value = '';
+            document.getElementById('posCustAddress').value = '';
+        }
+
+        function selectExistingCustomer(id) {
+            if (!id) return resetPosCustomer();
+            const c = appState.customers.find(x => x.id === id);
+            if (!c) return;
+            document.getElementById('posCustId').value = c.id;
+            document.getElementById('posCustName').value = c.name;
+            document.getElementById('posCustPhone').value = c.phone;
+            document.getElementById('posCustAddress').value = c.address || '';
+        }
+
+        function addCartItem() {
+            const catObj = SERVICE_CATALOG.find(c => c.id === document.getElementById('posCategory').value);
+            const service = document.getElementById('posSubService').value;
+            const desc = document.getElementById('posItemDesc').value.trim();
+            const qty = Math.max(1, Number(document.getElementById('posQty').value || 1));
+            const price = Number(document.getElementById('posPrice').value || 0);
+            const cost = Number(document.getElementById('posCost').value || 0);
+
+            if (price <= 0) {
+                showToast('অনুগ্রহ করে সঠিক বিক্রয় মূল্য দিন!', 'warning');
+                return;
+            }
+            posCart.push({ category: catObj ? catObj.name : '', service, desc, qty, price, cost });
+            document.getElementById('posItemDesc').value = '';
+            document.getElementById('posQty').value = 1;
+            document.getElementById('posPrice').value = '';
+            document.getElementById('posCost').value = '';
+            renderCart();
+        }
+
+        function removeCartItem(idx) {
+            posCart.splice(idx, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const tbody = document.getElementById('posCartBody');
+            if (!posCart.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400 text-xs">এখনও কোনো সার্ভিস যোগ করা হয়নি</td></tr>`;
+            } else {
+                tbody.innerHTML = posCart.map((it, idx) => `
+                    <tr>
+                        <td class="px-3 py-2.5">
+                            <div class="font-semibold text-royal-900 text-xs">${it.service}</div>
+                            <div class="text-[11px] text-slate-500">${it.category}${it.desc ? ' • ' + it.desc : ''}</div>
+                        </td>
+                        <td class="px-3 py-2.5 text-center">${it.qty}</td>
+                        <td class="px-3 py-2.5 text-right">${formatBDT(it.price)}</td>
+                        <td class="px-3 py-2.5 text-right font-bold">${formatBDT(it.price * it.qty)}</td>
+                        <td class="px-3 py-2.5 text-center">
+                            <button type="button" onclick="removeCartItem(${idx})" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            calculatePosTotals();
+        }
+
+        function calculatePosTotals() {
+            const subtotal = posCart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const discount = Math.max(0, Number(document.getElementById('posDiscount').value || 0));
+            const total = Math.max(0, subtotal - discount);
+            const paid = Math.max(0, Number(document.getElementById('posPaid').value || 0));
+            const due = Math.max(0, total - paid);
+
+            document.getElementById('posSubtotal').textContent = formatBDT(subtotal);
+            document.getElementById('posGrandTotal').textContent = formatBDT(total);
+            document.getElementById('posDue').textContent = formatBDT(due);
+        }
+
+        function saveInvoice() {
+            const id = document.getElementById('posCustId').value.trim();
+            const name = document.getElementById('posCustName').value.trim();
+            const phone = document.getElementById('posCustPhone').value.trim();
+            const address = document.getElementById('posCustAddress').value.trim();
+
+            if (!name || !phone) {
+                showToast('কাস্টমারের নাম ও মোবাইল নম্বর অবশ্যই দিন!', 'error');
+                return;
+            }
+            if (!posCart.length) {
+                showToast('অন্তত একটি সার্ভিস আইটেম যোগ করুন!', 'error');
+                return;
+            }
+
+            if (!appState.customers.some(c => c.id === id)) {
+                appState.customers.push({ id, name, phone, address });
+            }
+
+            const subtotal = posCart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const discount = Math.max(0, Number(document.getElementById('posDiscount').value || 0));
+            const total = Math.max(0, subtotal - discount);
+            const paid = Math.max(0, Number(document.getElementById('posPaid').value || 0));
+            const due = Math.max(0, total - paid);
+
+            const invoiceNo = 'INV-' + (1001 + appState.orders.length);
+            appState.orders.unshift({
+                invoiceNo,
+                date: new Date().toISOString().split('T')[0],
+                customerId: id,
+                customerName: name,
+                customerPhone: phone,
+                items: [...posCart],
+                subtotal, discount, total, paid, due,
+                paymentMethod: document.getElementById('posPaymentMethod').value,
+                status: document.getElementById('posStatus').value,
+                createdBy: appState.currentUser ? appState.currentUser.username : 'staff'
+            });
+
+            saveState();
+            showToast(`বিল ${invoiceNo} সফলভাবে সেভ হয়েছে!`, 'success');
+
+            posCart = [];
+            renderCart();
+            document.getElementById('posDiscount').value = 0;
+            document.getElementById('posPaid').value = 0;
+            resetPosCustomer();
+            refreshAllViews();
+            printInvoice(invoiceNo);
+        }
+
+        // ==========================================
+        // 10. CUSTOMERS, DUE LEDGER & WHATSAPP/SMS
+        // ==========================================
+        function getCustomerSummaries() {
+            return appState.customers.map(c => {
+                const orders = appState.orders.filter(o => o.customerId === c.id);
+                return {
+                    ...c,
+                    totalBill: orders.reduce((s, o) => s + Number(o.total || 0), 0),
+                    totalPaid: orders.reduce((s, o) => s + Number(o.paid || 0), 0),
+                    due: orders.reduce((s, o) => s + Number(o.due || 0), 0),
+                    orderCount: orders.length
+                };
+            });
+        }
+
+        function renderCustomersTable() {
+            const q = (document.getElementById('customerSearch')?.value || '').toLowerCase();
+            const filter = document.getElementById('customerFilter')?.value || 'all';
+            let list = getCustomerSummaries();
+            if (filter === 'due') list = list.filter(c => c.due > 0);
+            if (q) list = list.filter(c => c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q));
+
+            const tbody = document.getElementById('customersTableBody');
+            if (!tbody) return;
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">কোনো কাস্টমার পাওয়া যায়নি</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map(c => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-bold text-royal-900 text-xs">${c.id}</td>
+                    <td class="px-4 py-3">
+                        <div class="font-semibold text-slate-900">${c.name}</div>
+                        <div class="text-xs text-slate-500"><i class="fa-solid fa-phone mr-1"></i>${c.phone}</div>
+                    </td>
+                    <td class="px-4 py-3 text-right font-medium">${formatBDT(c.totalBill)}</td>
+                    <td class="px-4 py-3 text-right text-emerald-700 font-medium">${formatBDT(c.totalPaid)}</td>
+                    <td class="px-4 py-3 text-right font-bold ${c.due > 0 ? 'text-amber-700' : 'text-slate-400'}">${formatBDT(c.due)}</td>
+                    <td class="px-4 py-3">
+                        <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                            ${c.due > 0 ? `
+                                <button type="button" onclick="openDueModal('${c.id}')" class="px-2.5 py-1.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg text-xs font-medium"><i class="fa-solid fa-hand-holding-dollar"></i> আদায়</button>
+                                <button type="button" onclick="sendWhatsAppDue('${c.id}')" class="px-2.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-xs font-medium" title="হোয়াটসঅ্যাপ"><i class="fa-brands fa-whatsapp"></i></button>
+                                <button type="button" onclick="sendSmsDue('${c.id}')" class="px-2.5 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-medium" title="SMS"><i class="fa-solid fa-comment-sms"></i></button>
+                            ` : `<span class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-check-double"></i> পরিশোধিত</span>`}
+                            <a href="tel:${c.phone}" class="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs" title="কল করুন"><i class="fa-solid fa-phone"></i></a>
+                            ${isAdmin() ? `<button type="button" onclick="deleteCustomer('${c.id}')" class="px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs" title="ডিলিট"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function buildDueMessage(c) {
+            return `আসসালামু আলাইকুম ${c.name},\nহক্কানী ট্রাভেল্স এন্ড ডিজিটাল সেন্টার থেকে আপনার সাথে যোগাযোগ করছি।\n\nআপনার আইডি: ${c.id}\nমোট বিল: ${formatBDT(c.totalBill)}\nপরিশোধিত: ${formatBDT(c.totalPaid)}\nবর্তমান বকেয়া: ${formatBDT(c.due)}\n\nঅনুগ্রহ করে সুবিধাজনক সময়ে আপনার বকেয়া টাকা পরিশোধ করার জন্য বিনীত অনুরোধ করা হলো। ধন্যবাদ!\n\nকালির বাজার, মাদারীপুর সদর, মাদারীপুর\nমোবাইল: 01711651029, 01710929577`;
+        }
+
+        function sendWhatsAppDue(custId) {
+            const c = getCustomerSummaries().find(x => x.id === custId);
+            if (!c) return;
+            let phone = c.phone.replace(/\D/g, '');
+            if (phone.startsWith('0')) phone = '88' + phone;
+            else if (!phone.startsWith('88')) phone = '88' + phone;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildDueMessage(c))}`, '_blank');
+        }
+
+        function sendSmsDue(custId) {
+            const c = getCustomerSummaries().find(x => x.id === custId);
+            if (!c) return;
+            window.open(`sms:${c.phone}?body=${encodeURIComponent(buildDueMessage(c))}`, '_self');
+        }
+
+        function openDueModal(custId) {
+            const c = getCustomerSummaries().find(x => x.id === custId);
+            if (!c) return;
+            document.getElementById('dueModalCustIdInput').value = c.id;
+            document.getElementById('dueModalCustName').textContent = c.name;
+            document.getElementById('dueModalCustId').textContent = c.id;
+            document.getElementById('dueModalCurrentDue').textContent = formatBDT(c.due);
+            document.getElementById('duePayAmount').value = c.due;
+            document.getElementById('duePayAmount').max = c.due;
+            openModal('dueModal');
+        }
+
+        function submitDuePayment(e) {
+            e.preventDefault();
+            const custId = document.getElementById('dueModalCustIdInput').value;
+            let amountLeft = Number(document.getElementById('duePayAmount').value || 0);
+            if (amountLeft <= 0) return;
+
+            appState.orders.forEach(o => {
+                if (o.customerId === custId && o.due > 0 && amountLeft > 0) {
+                    const pay = Math.min(o.due, amountLeft);
+                    o.paid = Number(o.paid) + pay;
+                    o.due = Number(o.due) - pay;
+                    amountLeft -= pay;
+                }
+            });
+            saveState();
+            closeModal('dueModal');
+            refreshAllViews();
+            showToast('বকেয়া আদায় সফলভাবে আপডেট হয়েছে!', 'success');
+        }
+
+        function deleteCustomer(custId) {
+            if (!isAdmin()) return showToast('শুধুমাত্র এডমিন তথ্য ডিলিট করতে পারবেন!', 'error');
+            appState.customers = appState.customers.filter(c => c.id !== custId);
+            saveState();
+            refreshAllViews();
+            showToast('কাস্টমার ডিলিট করা হয়েছে।', 'info');
+        }
+
+        // ==========================================
+        // 11. ORDERS & WORK STATUS
+        // ==========================================
+        function renderOrdersTable() {
+            const st = document.getElementById('orderStatusFilter')?.value || 'all';
+            const q = (document.getElementById('orderSearch')?.value || '').toLowerCase();
+            let list = [...appState.orders];
+            if (st !== 'all') list = list.filter(o => o.status === st);
+            if (q) list = list.filter(o => o.invoiceNo.toLowerCase().includes(q) || o.customerId.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q));
+
+            const tbody = document.getElementById('ordersTableBody');
+            if (!tbody) return;
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">কোনো অর্ডার পাওয়া যায়নি</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map(o => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3">
+                        <div class="font-bold text-royal-900 text-xs">${o.invoiceNo}</div>
+                        <div class="text-[11px] text-slate-500">${o.date}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="font-semibold text-sm">${o.customerName}</div>
+                        <div class="text-[11px] text-slate-500">${o.customerId} • ${o.customerPhone}</div>
+                    </td>
+                    <td class="px-4 py-3 text-xs text-slate-600">
+                        ${(o.items || []).map(i => `<div>• ${i.service} (${i.qty})</div>`).join('')}
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                        <div class="font-bold text-sm">${formatBDT(o.total)}</div>
+                        <div class="text-[11px] ${o.due > 0 ? 'text-amber-700 font-semibold' : 'text-emerald-600'}">
+                            ${o.due > 0 ? 'বকেয়া: ' + formatBDT(o.due) : 'পরিশোধিত'}
+                        </div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <select onchange="updateOrderStatus('${o.invoiceNo}', this.value)" class="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs font-semibold bg-white">
+                            ${['পেন্ডিং', 'চলমান', 'সম্পন্ন', 'ডেলিভারি হয়েছে'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="printInvoice('${o.invoiceNo}')" class="px-2.5 py-1.5 bg-royal-900 hover:bg-royal-800 text-white rounded-lg text-xs" title="রসিদ প্রিন্ট"><i class="fa-solid fa-print"></i></button>
+                            ${isAdmin() ? `<button type="button" onclick="deleteOrder('${o.invoiceNo}')" class="px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs" title="ডিলিট"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateOrderStatus(invoiceNo, newStatus) {
+            const o = appState.orders.find(x => x.invoiceNo === invoiceNo);
+            if (!o) return;
+            o.status = newStatus;
+            saveState();
+            updateDashboard();
+            showToast(`অর্ডার ${invoiceNo} এর অবস্থা "${newStatus}" করা হয়েছে।`, 'success');
+        }
+
+        function deleteOrder(invoiceNo) {
+            if (!isAdmin()) return showToast('শুধুমাত্র এডমিন অর্ডার ডিলিট করতে পারবেন!', 'error');
+            appState.orders = appState.orders.filter(o => o.invoiceNo !== invoiceNo);
+            saveState();
+            refreshAllViews();
+            showToast('অর্ডার ডিলিট করা হয়েছে।', 'info');
+        }
+
+        // ==========================================
+        // 12. EXPENSES & FINANCE
+        // ==========================================
+        function addExpense(e) {
+            e.preventDefault();
+            appState.expenses.unshift({
+                id: 'EXP-' + Date.now(),
+                category: document.getElementById('expCategory').value,
+                desc: document.getElementById('expDesc').value.trim(),
+                amount: Number(document.getElementById('expAmount').value || 0),
+                date: document.getElementById('expDate').value || new Date().toISOString().split('T')[0],
+                createdBy: appState.currentUser ? appState.currentUser.username : 'staff'
+            });
+            saveState();
+            e.target.reset();
+            document.getElementById('expDate').value = new Date().toISOString().split('T')[0];
+            refreshAllViews();
+            showToast('খরচ সফলভাবে সেভ হয়েছে!', 'success');
+        }
+
+        function renderExpensesTable() {
+            const totalIncome = appState.orders.reduce((s, o) => s + Number(o.paid || 0), 0);
+            const totalExpense = appState.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+            const incEl = document.getElementById('finIncome');
+            if (incEl) incEl.textContent = formatBDT(totalIncome);
+            const expEl = document.getElementById('finExpense');
+            if (expEl) expEl.textContent = formatBDT(totalExpense);
+            const balEl = document.getElementById('finBalance');
+            if (balEl) balEl.textContent = formatBDT(totalIncome - totalExpense);
+
+            const tbody = document.getElementById('expensesTableBody');
+            if (!tbody) return;
+            if (!appState.expenses.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">কোনো খরচের হিসাব নেই</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = appState.expenses.map(ex => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-2.5 text-xs text-slate-600">${ex.date}</td>
+                    <td class="px-4 py-2.5">
+                        <div class="font-semibold text-sm">${ex.category}</div>
+                        <div class="text-xs text-slate-500">${ex.desc}</div>
+                    </td>
+                    <td class="px-4 py-2.5 text-xs text-slate-600">${ex.createdBy || '-'}</td>
+                    <td class="px-4 py-2.5 text-right font-bold text-rose-700">${formatBDT(ex.amount)}</td>
+                    <td class="px-4 py-2.5 text-center">
+                        ${isAdmin() ? `<button type="button" onclick="deleteExpense('${ex.id}')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>` : `<span class="text-slate-300"><i class="fa-solid fa-lock"></i></span>`}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteExpense(id) {
+            if (!isAdmin()) return showToast('শুধুমাত্র এডমিন ডিলিট করতে পারবেন!', 'error');
+            appState.expenses = appState.expenses.filter(x => x.id !== id);
+            saveState();
+            refreshAllViews();
+            showToast('খরচ ডিলিট করা হয়েছে।', 'info');
+        }
+
+        // ==========================================
+        // 13. INVENTORY
+        // ==========================================
+        function addInventoryItem(e) {
+            e.preventDefault();
+            appState.inventory.push({
+                id: 'INV-' + Date.now(),
+                name: document.getElementById('invName').value.trim(),
+                category: document.getElementById('invCategory').value,
+                qty: Number(document.getElementById('invQty').value || 0),
+                unit: document.getElementById('invUnit').value.trim() || 'পিস',
+                min: Number(document.getElementById('invMin').value || 5)
+            });
+            saveState();
+            e.target.reset();
+            renderInventoryTable();
+            showToast('স্টক আইটেম যোগ করা হয়েছে!', 'success');
+        }
+
+        function adjustStock(id, delta) {
+            const it = appState.inventory.find(x => x.id === id);
+            if (!it) return;
+            it.qty = Math.max(0, Number(it.qty) + delta);
+            saveState();
+            renderInventoryTable();
+        }
+
+        function deleteInventory(id) {
+            if (!isAdmin()) return showToast('শুধুমাত্র এডমিন ডিলিট করতে পারবেন!', 'error');
+            appState.inventory = appState.inventory.filter(x => x.id !== id);
+            saveState();
+            renderInventoryTable();
+        }
+
+        function renderInventoryTable() {
+            const tbody = document.getElementById('inventoryTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = appState.inventory.map(it => {
+                const isLow = it.qty <= it.min;
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 font-semibold text-slate-900">${it.name}</td>
+                        <td class="px-4 py-3 text-xs text-slate-600">${it.category}</td>
+                        <td class="px-4 py-3 text-center font-bold">${it.qty} ${it.unit}</td>
+                        <td class="px-4 py-3 text-center">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                                ${isLow ? 'স্টক কম' : 'পর্যাপ্ত'}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" onclick="adjustStock('${it.id}', 1)" class="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold text-xs">+</button>
+                                <button type="button" onclick="adjustStock('${it.id}', -1)" class="w-7 h-7 rounded bg-slate-200 hover:bg-slate-300 font-bold text-xs">-</button>
+                                ${isAdmin() ? `<button type="button" onclick="deleteInventory('${it.id}')" class="w-7 h-7 rounded bg-rose-100 text-rose-600 hover:bg-rose-200 text-xs ml-1"><i class="fa-solid fa-trash"></i></button>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 14. PRINTING (INVOICE & FINANCIAL REPORT)
+        // ==========================================
+        function printInvoice(invoiceNo) {
+            const o = appState.orders.find(x => x.invoiceNo === invoiceNo);
+            if (!o) return;
+            document.getElementById('printArea').innerHTML = `
+                <div class="border-b-2 border-royal-900 pb-4 mb-5 flex justify-between items-start gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-royal-900">হক্কানী ট্রাভেল্স এন্ড ডিজিটাল সেন্টার</h1>
+                        <p class="text-xs text-slate-700 font-medium mt-1"><i class="fa-solid fa-location-dot mr-1"></i>কালির বাজার, মাদারীপুর সদর, মাদারীপুর</p>
+                        <p class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-phone mr-1"></i>01711651029, 01710929577 | <i class="fa-solid fa-envelope mr-1"></i>abfahmy9@gmail.com</p>
+                        <p class="text-[11px] text-slate-500 mt-1">এয়ার টিকিট • ভিসা প্রসেসিং • হজ ও ওমরাহ • পাসপোর্ট • অনলাইন ও প্রিন্টিং সেবা</p>
+                    </div>
+                    <div class="text-right text-xs shrink-0">
+                        <div class="font-bold text-sm text-royal-900">ক্যাশ মেমো / রসিদ</div>
+                        <div>রসিদ নং: <strong>${o.invoiceNo}</strong></div>
+                        <div>তারিখ: ${o.date}</div>
+                    </div>
+                </div>
+                <div class="mb-5 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs flex justify-between">
+                    <div>
+                        <div>কাস্টমার আইডি: <strong>${o.customerId}</strong></div>
+                        <div>নাম: <strong>${o.customerName}</strong></div>
+                        <div>মোবাইল: ${o.customerPhone}</div>
+                    </div>
+                    <div class="text-right">
+                        <div>পেমেন্ট মাধ্যম: ${o.paymentMethod}</div>
+                        <div>কাজের অবস্থা: <strong>${o.status}</strong></div>
+                    </div>
+                </div>
+                <table class="w-full text-xs border-collapse mb-5">
+                    <thead>
+                        <tr class="bg-slate-100 border-y border-slate-300 text-left">
+                            <th class="py-2 px-2">বিবরণ</th>
+                            <th class="py-2 px-2 text-center">পরিমাণ</th>
+                            <th class="py-2 px-2 text-right">দর</th>
+                            <th class="py-2 px-2 text-right">মোট</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        ${(o.items || []).map(it => `
+                            <tr>
+                                <td class="py-2 px-2"><strong>${it.service}</strong><br><span class="text-slate-500">${it.desc || ''}</span></td>
+                                <td class="py-2 px-2 text-center">${it.qty}</td>
+                                <td class="py-2 px-2 text-right">${formatBDT(it.price)}</td>
+                                <td class="py-2 px-2 text-right font-semibold">${formatBDT(it.price * it.qty)}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <div class="flex justify-end">
+                    <div class="w-60 text-xs space-y-1.5">
+                        <div class="flex justify-between"><span>মোট বিল:</span><span>${formatBDT(o.subtotal)}</span></div>
+                        <div class="flex justify-between"><span>ডিসকাউন্ট:</span><span>${formatBDT(o.discount)}</span></div>
+                        <div class="flex justify-between font-bold text-sm border-t border-slate-300 pt-1"><span>সর্বমোট:</span><span>${formatBDT(o.total)}</span></div>
+                        <div class="flex justify-between text-emerald-700 font-semibold"><span>পরিশোধিত:</span><span>${formatBDT(o.paid)}</span></div>
+                        <div class="flex justify-between text-amber-700 font-bold text-sm"><span>বকেয়া:</span><span>${formatBDT(o.due)}</span></div>
+                    </div>
+                </div>
+                <div class="mt-12 pt-4 flex justify-between text-xs text-slate-600">
+                    <div class="border-t border-slate-400 pt-1 w-36 text-center">কাস্টমারের স্বাক্ষর</div>
+                    <div class="border-t border-slate-400 pt-1 w-36 text-center">কর্তৃপক্ষের স্বাক্ষর</div>
+                </div>
+            `;
+            openModal('printModal');
+        }
+
+        function printFinancialReport() {
+            const totalIncome = appState.orders.reduce((s, o) => s + Number(o.paid || 0), 0);
+            const totalExpense = appState.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+            document.getElementById('printArea').innerHTML = `
+                <h1 class="text-xl font-bold text-royal-900 text-center">হক্কানী ট্রাভেল্স এন্ড ডিজিটাল সেন্টার</h1>
+                <p class="text-xs text-center text-slate-700 font-medium mt-0.5">কালির বাজার, মাদারীপুর সদর, মাদারীপুর | মোবাইল: 01711651029, 01710929577</p>
+                <p class="text-xs text-center text-slate-600 mb-6">ইমেইল: abfahmy9@gmail.com | আয় ও ব্যয়ের আর্থিক রিপোর্ট | তারিখ: ${new Date().toLocaleDateString('bn-BD')}</p>
+                <div class="grid grid-cols-3 gap-4 mb-6 text-center text-sm">
+                    <div class="p-3 border rounded">মোট আয়: <strong>${formatBDT(totalIncome)}</strong></div>
+                    <div class="p-3 border rounded">মোট ব্যয়: <strong>${formatBDT(totalExpense)}</strong></div>
+                    <div class="p-3 border rounded">নিট ব্যালেন্স: <strong>${formatBDT(totalIncome - totalExpense)}</strong></div>
+                </div>
+                <h3 class="font-bold text-sm mb-2">ব্যয়ের বিস্তারিত তালিকা:</h3>
+                <table class="w-full text-xs border-collapse">
+                    <thead><tr class="border-y bg-slate-100 text-left"><th class="p-2">তারিখ</th><th class="p-2">খাত ও বিবরণ</th><th class="p-2 text-right">টাকা</th></tr></thead>
+                    <tbody>
+                        ${appState.expenses.map(ex => `<tr class="border-b"><td class="p-2">${ex.date}</td><td class="p-2">${ex.category} - ${ex.desc}</td><td class="p-2 text-right">${formatBDT(ex.amount)}</td></tr>`).join('')}
+                    </tbody>
+                </table>
+            `;
+            openModal('printModal');
+        }
+
+        // ==========================================
+        // 15. SETTINGS, GOOGLE SHEETS SYNC & BACKUP
+        // ==========================================
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            if (!tbody) return;
+            const visibleUsers = isAdmin() ? appState.users : appState.users.filter(u => u.role !== 'admin');
+            tbody.innerHTML = visibleUsers.map(u => `
+                <tr>
+                    <td class="px-3 py-2.5">
+                        <div class="font-semibold text-sm">${u.name}</div>
+                        <div class="text-xs text-slate-500">${u.role === 'admin' ? 'পরিচালক একাউন্ট' : '@' + u.username} • ${u.phone || ''}</div>
+                    </td>
+                    <td class="px-3 py-2.5">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.role === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'}">
+                            ${u.role === 'admin' ? 'এডমিন' : 'ইমপ্লয়ী'}
+                        </span>
+                    </td>
+                    <td class="px-3 py-2.5 text-center">
+                        ${isAdmin() && u.role !== 'admin'
+                            ? `<button type="button" onclick="deleteUser('${u.username}')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>`
+                            : `<span class="text-slate-300 text-xs">সুরক্ষিত</span>`}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteUser(username) {
+            if (!isAdmin()) return;
+            appState.users = appState.users.filter(u => u.username !== username);
+            saveState();
+            renderUsersTable();
+            showToast('ইমপ্লয়ী রিমুভ করা হয়েছে।', 'info');
+        }
+
+        function saveGsheetUrl() {
+            const url = document.getElementById('gsheetUrlInput').value.trim();
+            appState.gsheetUrl = url;
+            saveState();
+            document.getElementById('syncStatusText').textContent = url ? 'গুগল সিটস সংযুক্ত' : 'লোকাল মোড';
+            showToast('গুগল সিটস URL সেভ হয়েছে!', 'success');
+        }
+
+        async function syncWithGoogleSheets() {
+            if (!appState.gsheetUrl) {
+                showToast('প্রথমে সেটিংস থেকে Google Apps Script URL দিন।', 'warning');
+                navigate('settings');
+                return;
+            }
+            showToast('গুগল সিটসের সাথে সিঙ্ক হচ্ছে...', 'info');
+            try {
+                await fetch(appState.gsheetUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customers: appState.customers,
+                        orders: appState.orders,
+                        expenses: appState.expenses,
+                        inventory: appState.inventory,
+                        users: appState.users
+                    })
+                });
+                showToast('ডাটা সফলভাবে গুগল সিটসে পাঠানো হয়েছে!', 'success');
+            } catch (err) {
+                showToast('সিঙ্ক করতে সমস্যা হয়েছে। URL যাচাই করুন।', 'error');
+            }
+        }
+
+        function copyAppsScript() {
+            const text = document.getElementById('appsScriptCode').innerText;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Google Apps Script কোড কপি হয়েছে!', 'success');
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hakkani-travels-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('ব্যাকআপ ডাউনলোড হয়েছে!', 'success');
+        }
+
+        function importBackup(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    appState = { ...appState, ...parsed };
+                    saveState();
+                    refreshAllViews();
+                    showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!', 'success');
+                } catch (err) {
+                    showToast('অবৈধ ব্যাকআপ ফাইল!', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==========================================
+        // 16. CUSTOM SERVICE MANAGEMENT & OCR
+        // ==========================================
+        function renderServiceManagement() {
+            const sel = document.getElementById('srvCategorySelect');
+            if (sel) sel.innerHTML = SERVICE_CATALOG.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            const list = document.getElementById('manageServicesList');
+            if (!list) return;
+            list.innerHTML = SERVICE_CATALOG.map(cat => `
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                    <div class="font-bold text-sm text-royal-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid ${cat.icon} text-tealbrand-600"></i> ${cat.name}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${cat.items.map((item, idx) => `
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 shadow-xs">
+                                ${item}
+                                ${isAdmin() ? `<button type="button" onclick="deleteCustomService('${cat.id}', ${idx})" class="text-rose-500 hover:text-rose-700" title="ডিলিট"><i class="fa-solid fa-xmark"></i></button>` : ''}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addCustomService(e) {
+            e.preventDefault();
+            if (!isAdmin()) return showToast('শুধুমাত্র এডমিন নতুন সার্ভিস যোগ করতে পারবেন!', 'error');
+            const cat = SERVICE_CATALOG.find(c => c.id === document.getElementById('srvCategorySelect').value);
+            const newName = document.getElementById('srvNewName').value.trim();
+            if (!cat || !newName) return;
+            cat.items.push(newName);
+            saveState();
+            e.target.reset();
+            initPosDropdowns();
+            renderServiceCards();
+            renderServiceManagement();
+            showToast(`"${newName}" সফলভাবে যোগ করা হয়েছে!`, 'success');
+        }
+
+        function deleteCustomService(catId, idx) {
+            if (!isAdmin()) return showToast('শুধুমাত্র এডমিন ডিলিট করতে পারবেন!', 'error');
+            const cat = SERVICE_CATALOG.find(c => c.id === catId);
+            if (!cat || cat.items.length <= 1) return showToast('প্রতিটি ক্যাটাগরিতে অন্তত ১টি সার্ভিস থাকতে হবে।', 'warning');
+            cat.items.splice(idx, 1);
+            saveState();
+            initPosDropdowns();
+            renderServiceCards();
+            renderServiceManagement();
+            showToast('সার্ভিসটি ডিলিট করা হয়েছে।', 'info');
+        }
+
+        async function handleOcrUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const progWrap = document.getElementById('ocrProgressWrap');
+            const progBar = document.getElementById('ocrProgressBar');
+            const pctText = document.getElementById('ocrPercentText');
+            const statusText = document.getElementById('ocrStatusText');
+            const previewWrap = document.getElementById('ocrPreviewWrap');
+            const previewImg = document.getElementById('ocrPreviewImg');
+            const resultHint = document.getElementById('ocrResultHint');
+
+            previewImg.src = URL.createObjectURL(file);
+            previewWrap.classList.remove('hidden');
+            progWrap.classList.remove('hidden');
+            progBar.style.width = '5%';
+            pctText.textContent = '5%';
+            statusText.textContent = 'OCR ইঞ্জিন প্রস্তুত হচ্ছে...';
+
+            if (typeof Tesseract === 'undefined') {
+                statusText.textContent = 'Tesseract.js লোড হয়নি। ইন্টারনেট সংযোগ চেক করুন।';
+                return;
+            }
+
+            try {
+                const { data: { text } } = await Tesseract.recognize(file, 'eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            const pct = Math.round((m.progress || 0) * 100);
+                            progBar.style.width = `${pct}%`;
+                            pctText.textContent = `${pct}%`;
+                            statusText.textContent = 'ছবি থেকে তথ্য রিড করা হচ্ছে...';
+                        }
+                    }
+                });
+
+                progBar.style.width = '100%';
+                pctText.textContent = '100%';
+                statusText.textContent = 'সম্পন্ন!';
+
+                const passportMatch = text.match(/\b[A-Z]{1,2}\d{7,8}\b/);
+                const nidMatch = text.match(/\b\d{10,17}\b/);
+                const idFound = passportMatch ? `পাসপোর্ট: ${passportMatch[0]}` : (nidMatch ? `NID: ${nidMatch[0]}` : '');
+
+                const nameMatch = text.match(/Name[:\s]+([A-Z\s]{3,40})/i);
+                if (nameMatch && !document.getElementById('posCustName').value) {
+                    document.getElementById('posCustName').value = nameMatch[1].trim();
+                }
+                if (idFound) {
+                    const descEl = document.getElementById('posItemDesc');
+                    descEl.value = descEl.value ? `${descEl.value} | ${idFound}` : idFound;
+                }
+
+                resultHint.innerHTML = `<span class="text-emerald-700 font-semibold">স্ক্যান সম্পন্ন!</span> ${idFound ? `পাওয়া গেছে: <strong>${idFound}</strong>। ` : ''}প্রয়োজনে তথ্য ম্যানুয়ালি যাচাই করে নিন।`;
+                showToast('পাসপোর্ট/NID ছবি থেকে তথ্য রিড সম্পন্ন!', 'success');
+            } catch (err) {
+                statusText.textContent = 'ছবি রিড করতে সমস্যা হয়েছে।';
+                resultHint.textContent = 'পরিষ্কার ছবি আপলোড করুন অথবা ম্যানুয়ালি তথ্য লিখুন।';
+            }
+        }
+    </script>
+</body>
+</html>
